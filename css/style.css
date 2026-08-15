@@ -1,0 +1,884 @@
+/* ===================== Root & Reset ===================== */
+:root{
+  --sidebar-w: 230px;
+  --bottom-nav-h: 64px;
+  --mobile-topbar-h: 56px;
+
+  --color-bg: #FBF3E7;
+  --color-bg-alt: #F4E4CE;
+  --color-surface: #FFFFFF;
+  --color-sidebar: #2B1B12;
+  --color-sidebar-alt: #3B2417;
+  --color-text: #2B1B12;
+  --color-text-soft: #6b5647;
+  --color-text-inverse: #FBF3E7;
+  --color-accent: #C1440E;
+  --color-accent-dark: #9c360b;
+  --color-gold: #D4A017;
+  --color-green: #4B6043;
+
+  --shadow-sm: 0 2px 8px rgba(43,27,18,.08);
+  --shadow-md: 0 8px 24px rgba(43,27,18,.16);
+  --radius: 14px;
+  --transition: .25s ease;
+}
+
+/* Dark mode overrides — everything below reads these same custom
+   properties, so toggling this class on <html> re-themes the site */
+html.dark-theme{
+  --color-bg: #16100a;
+  --color-bg-alt: #1f160d;
+  --color-surface: #2a1f14;
+  --color-sidebar: #120c07;
+  --color-sidebar-alt: #1c130b;
+  --color-text: #f3e8da;
+  --color-text-soft: #b8a693;
+  --color-text-inverse: #f3e8da;
+
+  --shadow-sm: 0 2px 10px rgba(0,0,0,.45);
+  --shadow-md: 0 10px 28px rgba(0,0,0,.55);
+}
+
+*, *::before, *::after{ box-sizing: border-box; }
+
+html{ scroll-behavior: smooth; }
+
+body{
+  margin: 0;
+  transition: background var(--transition), color var(--transition);
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+}
+
+h1, h2, h3{
+  font-family: Georgia, 'Times New Roman', serif;
+  margin: 0 0 .4em;
+  color: var(--color-text);
+}
+
+img{ max-width: 100%; display: block; }
+ul{ list-style: none; margin: 0; padding: 0; }
+a{ color: inherit; text-decoration: none; }
+button{ font: inherit; cursor: pointer; }
+
+/* ===================== Theme toggle ===================== */
+/* Desktop/tablet: sits centered under the sidebar's nav links, above
+   the sidebar footer. Repositioned to the mobile top bar's top-right
+   corner in the responsive block below. */
+.theme-toggle{
+  position: fixed;
+  top: auto;
+  bottom: 88px;
+  left: calc(var(--sidebar-w) / 2);
+  transform: translateX(-50%);
+  z-index: 70;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--color-surface);
+  color: var(--color-accent);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition), transform var(--transition);
+}
+.theme-toggle:hover{ transform: translateX(-50%) scale(1.06); }
+.theme-toggle svg{ width: 22px; height: 22px; }
+.theme-toggle .icon-sun{ display: none; }
+.theme-toggle .icon-moon{ display: block; }
+html.dark-theme .theme-toggle .icon-sun{ display: block; }
+html.dark-theme .theme-toggle .icon-moon{ display: none; }
+
+/* ===================== Mobile top bar ===================== */
+.mobile-topbar{
+  display: none;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: var(--mobile-topbar-h);
+  box-sizing: border-box;
+  background: var(--color-sidebar);
+  color: var(--color-text-inverse);
+  padding: 14px 20px;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+}
+.mobile-topbar .brand{
+  font-family: Georgia, serif;
+  font-size: 1.3rem;
+  letter-spacing: .5px;
+  color: var(--color-gold);
+}
+
+/* ===================== Sidebar (left nav) ===================== */
+.sidebar{
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: linear-gradient(180deg, var(--color-sidebar), var(--color-sidebar-alt));
+  color: var(--color-text-inverse);
+  display: flex;
+  flex-direction: column;
+  padding: 28px 22px;
+  z-index: 50;
+}
+
+.sidebar-brand{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 48px;
+}
+.brand-mark{
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-family: Georgia, serif;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+.brand-word{
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+  letter-spacing: .5px;
+  color: var(--color-gold);
+}
+
+/* links sit toward the right edge of the sidebar column */
+.sidebar-links{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex: 1;
+}
+.sidebar-links li{ width: 100%; }
+.sidebar .nav-link{
+  display: block;
+  text-align: right;
+  padding: 12px 16px;
+  border-radius: 999px 0 0 999px;
+  font-size: 1.02rem;
+  color: rgba(251,243,231,.75);
+  transition: background var(--transition), color var(--transition), padding var(--transition);
+}
+.sidebar .nav-link:hover{
+  background: rgba(212,160,23,.12);
+  color: var(--color-gold);
+}
+.sidebar .nav-link.active{
+  background: var(--color-accent);
+  color: #fff;
+  padding-right: 24px;
+  font-weight: 600;
+}
+
+.sidebar-footer{
+  font-size: .78rem;
+  color: rgba(251,243,231,.45);
+  text-align: right;
+}
+
+/* ===================== Main content offset ===================== */
+.content{
+  margin-left: var(--sidebar-w);
+}
+
+/* ===================== Hero ===================== */
+.hero{
+  position: relative;
+  height: 100vh;
+  height: 100dvh; /* accounts for mobile browser chrome so it truly fills the screen */
+  min-height: 480px;
+  overflow: hidden;
+}
+
+/* Flat, consistent dark tint over every hero slide so the heading stays
+   readable no matter how bright the underlying photo is. Sits above the
+   carousel images but below its prev/next buttons and dots (z-index 10),
+   and below the text overlay/arrow. */
+.hero-dim{
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: rgba(10, 6, 3, .38);
+  pointer-events: none;
+}
+
+.hero-overlay{
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 60px 40px 116px;
+  text-align: center;
+  background: linear-gradient(0deg, rgba(20,12,7,.75) 0%, rgba(20,12,7,.25) 45%, rgba(20,12,7,.4) 100%);
+  color: #fff;
+  pointer-events: none;
+}
+.hero-overlay h1{
+  color: #fff;
+  font-size: clamp(2.1rem, 5.5vw, 4rem);
+  max-width: 900px;
+  text-shadow: 0 4px 26px rgba(0,0,0,.45);
+}
+
+/* Animated arrow inviting a scroll down to the next section */
+.hero-scroll-arrow{
+  position: absolute;
+  left: 50%;
+  bottom: 32px;
+  z-index: 6;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(0,0,0,.28);
+  border: 1px solid rgba(255,255,255,.45);
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.3rem;
+  line-height: 1;
+  backdrop-filter: blur(2px);
+  transition: background var(--transition), border-color var(--transition);
+  animation: hero-arrow-bounce 1.8s ease-in-out infinite;
+}
+.hero-scroll-arrow:hover{
+  background: rgba(0,0,0,.45);
+  border-color: rgba(255,255,255,.8);
+}
+@keyframes hero-arrow-bounce{
+  0%, 100%{ transform: translateX(-50%) translateY(0); }
+  50%{ transform: translateX(-50%) translateY(10px); }
+}
+@media (prefers-reduced-motion: reduce){
+  .hero-scroll-arrow{ animation: none; }
+}
+
+.cta-btn{
+  pointer-events: auto;
+  display: inline-block;
+  background: var(--color-accent);
+  color: #fff;
+  padding: 14px 30px;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: .3px;
+  box-shadow: var(--shadow-md);
+  transition: background var(--transition), transform var(--transition);
+}
+.cta-btn:hover{
+  background: var(--color-accent-dark);
+  transform: translateY(-2px);
+}
+
+/* ===================== Carousels (shared) ===================== */
+.carousel{
+  position: relative;
+  overflow: hidden;
+}
+.carousel-track{
+  display: flex;
+  transition: transform .5s ease;
+  height: 100%;
+}
+
+.hero-carousel, .hero-carousel .carousel-track{ height: 100%; }
+.carousel-slide{
+  min-width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  /* gradient fallback shows through if an image fails to load */
+  background: linear-gradient(135deg, var(--color-accent), var(--color-sidebar));
+}
+.carousel-slide img{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.carousel-btn{
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  background: rgba(255,255,255,.85);
+  color: var(--color-text);
+  border: none;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: background var(--transition);
+}
+.carousel-btn:hover{ background: #fff; }
+.carousel-btn.prev{ left: 18px; }
+.carousel-btn.next{ right: 18px; }
+
+.carousel-dots{
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+.carousel-dots button{
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,.5);
+  padding: 0;
+}
+.carousel-dots button.active{ background: #fff; }
+
+/* ===================== Generic sections ===================== */
+.section{
+  padding: 70px 60px;
+  scroll-margin-top: 20px;
+}
+.section-header{ margin-bottom: 36px; }
+.section-sub{ color: var(--color-text-soft); margin: 0; }
+
+/* ===================== Sadimba section ===================== */
+.sadimba-section{
+  background: var(--color-bg);
+  position: relative;
+  overflow: hidden;
+}
+.sadimba-section .section-header,
+.sadimba-section .sadimba-text{
+  position: relative;
+  z-index: 2;
+}
+.sadimba-text{ max-width: 720px; }
+.sadimba-text p{ color: var(--color-text-soft); }
+
+.letter p{ margin: 0 0 16px; }
+.letter p:last-child{ margin-bottom: 0; }
+
+/* Fireworks — bursts of sparks launched from JS every 15s behind
+   the letter */
+.fireworks-layer{
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.firework{
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.firework .spark{
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--spark-color, var(--color-gold));
+  box-shadow: 0 0 8px var(--spark-color, var(--color-gold));
+  opacity: 0;
+  animation: firework-spark 900ms ease-out forwards;
+}
+@keyframes firework-spark{
+  0%{ transform: translate(0, 0) scale(1); opacity: 1; }
+  70%{ opacity: 1; }
+  100%{ transform: translate(var(--dx), var(--dy)) scale(.2); opacity: 0; }
+}
+
+/* ===================== Hongera section ===================== */
+.hongera-section{ background: var(--color-bg-alt); }
+
+/* Auto-scrolling marquee of circular "status" items — right to left, slow &
+   continuous, driven frame-by-frame from JS so the prev/next arrows can
+   nudge it directly. */
+.story-marquee-wrap{
+  position: relative;
+}
+.story-marquee-wrap .carousel-btn{ z-index: 10; }
+.story-marquee{
+  overflow: hidden;
+  width: 100%;
+  padding: 10px 0 20px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+}
+.story-track{
+  display: flex;
+  gap: 26px;
+  width: max-content;
+  will-change: transform;
+}
+/* brief smooth animation while the prev/next arrows nudge the track;
+   removed again once the step completes so the per-frame auto-scroll
+   doesn't fight a lingering CSS transition */
+.story-track.story-track-transition{
+  transition: transform .45s ease;
+}
+
+/* Circular "status"-style items */
+.story-item{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 96px;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform var(--transition);
+}
+.story-item:hover, .story-item:focus{
+  transform: translateY(-4px);
+  outline: none;
+}
+.story-ring{
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  padding: 3px;
+  background: conic-gradient(from 180deg, var(--color-accent), var(--color-gold), var(--color-green), var(--color-accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+.story-item:hover .story-ring, .story-item:focus .story-ring{ box-shadow: var(--shadow-md); }
+.story-avatar{
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid var(--color-bg-alt);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Glowing letter avatars */
+.story-letter{
+  background: radial-gradient(circle at 32% 30%, var(--color-sidebar-alt), var(--color-sidebar));
+  color: var(--color-gold);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: 2.1rem;
+  text-shadow: 0 0 6px var(--color-gold), 0 0 14px var(--color-accent), 0 0 24px var(--color-accent);
+  animation: letter-glow-pulse 2.6s ease-in-out infinite;
+}
+@keyframes letter-glow-pulse{
+  0%, 100%{ text-shadow: 0 0 6px var(--color-gold), 0 0 14px var(--color-accent), 0 0 22px var(--color-accent); }
+  50%{ text-shadow: 0 0 10px var(--color-gold), 0 0 24px var(--color-accent), 0 0 40px var(--color-accent); }
+}
+
+.story-label{
+  text-align: center;
+  font-size: .78rem;
+  font-weight: 600;
+  color: var(--color-text);
+  line-height: 1.25;
+}
+
+/* ===================== Media section ===================== */
+.media-section{ background: var(--color-bg); }
+
+.media-subnav{
+  display: inline-flex;
+  background: var(--color-surface);
+  border-radius: 999px;
+  padding: 6px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 30px;
+  gap: 4px;
+}
+.media-tab{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--color-text-soft);
+  transition: background var(--transition), color var(--transition);
+}
+.tab-icon{ width: 18px; height: 18px; }
+.media-tab.active{ background: var(--color-accent); color: #fff; }
+
+.music-list, .video-list{ display: flex; flex-direction: column; gap: 12px; max-width: 720px; }
+
+.media-modal-trigger{ cursor: pointer; }
+.media-modal-trigger:focus{ outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+.music-item{
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition);
+}
+.music-item:hover{ transform: translateX(4px); }
+.play-icon{
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: .8rem;
+}
+.music-info{ display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.music-title{ font-weight: 600; }
+.music-artist{ color: var(--color-text-soft); font-size: .85rem; }
+.music-duration{ color: var(--color-text-soft); font-size: .85rem; }
+
+.video-item{
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition);
+}
+.video-item:hover{ transform: translateX(4px); }
+.video-thumb{
+  width: 120px; height: 72px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+.thumb-1{ background: linear-gradient(135deg,#C1440E,#2B1B12); }
+.thumb-2{ background: linear-gradient(135deg,#D4A017,#8a2f08); }
+.thumb-3{ background: linear-gradient(135deg,#4B6043,#2B1B12); }
+.thumb-4{ background: linear-gradient(135deg,#8a2f08,#D4A017); }
+.play-badge{
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.85);
+  color: var(--color-accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: .8rem;
+}
+.video-info{ display: flex; flex-direction: column; gap: 2px; }
+.video-title{ font-weight: 600; }
+.video-meta{ color: var(--color-text-soft); font-size: .85rem; }
+
+/* ===================== Footer ===================== */
+.site-footer{
+  text-align: center;
+  padding: 30px;
+  color: var(--color-text-soft);
+  font-size: .85rem;
+}
+
+/* ===================== Bottom nav (mobile) ===================== */
+.bottom-nav{
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: var(--bottom-nav-h);
+  background: var(--color-sidebar);
+  z-index: 50;
+  box-shadow: 0 -4px 16px rgba(0,0,0,.2);
+}
+.bottom-nav .nav-link{
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: rgba(251,243,231,.6);
+  font-size: .72rem;
+}
+.bottom-nav .nav-link.active{ color: var(--color-gold); }
+.bottom-icon{ width: 22px; height: 22px; }
+.bottom-icon-emoji{
+  width: auto;
+  height: auto;
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* ===================== Modal ===================== */
+.modal-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(20,12,7,.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+.modal-overlay[hidden]{ display: none; }
+
+.modal-box{
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  max-width: 480px;
+  width: 100%;
+  padding: 0 0 30px;
+  position: relative;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  animation: modalIn .25s ease;
+}
+@keyframes modalIn{
+  from{ opacity: 0; transform: scale(.95); }
+  to{ opacity: 1; transform: scale(1); }
+}
+.modal-close{
+  position: absolute;
+  top: 12px; right: 14px;
+  background: rgba(255,255,255,.85);
+  border: none;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--color-text);
+  z-index: 5;
+}
+
+/* Hongera story viewer — 4:5 portrait frame */
+.story-modal{
+  max-width: 440px;
+  padding-bottom: 0;
+  /* JS sizes the exact width so the whole card always fits the viewport
+     with room to spare above and below; this is just a safety net in
+     case that calculation ever comes in short. */
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  /* keep the scroll safety-net but hide the visible scrollbar track */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* old Edge/IE */
+}
+.story-modal::-webkit-scrollbar{
+  display: none; /* Chrome, Safari, newer Edge */
+}
+
+/* Header strip: progress segments + close button, always at the top */
+.story-modal-header{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px 10px;
+  background: var(--color-surface);
+}
+.story-progress{
+  flex: 1;
+  display: flex;
+  gap: 4px;
+}
+.story-progress .segment{
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--color-bg-alt);
+  overflow: hidden;
+}
+.story-progress .segment.active span{
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--color-accent);
+}
+.story-close{
+  position: static;
+  flex-shrink: 0;
+  background: var(--color-bg-alt);
+  width: 28px;
+  height: 28px;
+  font-size: 1rem;
+}
+
+.story-frame{
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: #000;
+  overflow: hidden;
+}
+.story-media-wrap{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.story-media-image{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background: radial-gradient(circle at 50% 42%, var(--color-sidebar-alt), var(--color-sidebar) 70%);
+}
+.story-media-video{
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  width: auto;
+  transform: translateX(-50%);
+  border: 0;
+}
+
+/* Prev/next navigation while the modal is open */
+.story-nav{
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  background: rgba(255,255,255,.75);
+  color: var(--color-text);
+  border: none;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  transition: opacity var(--transition), background var(--transition);
+}
+.story-frame:hover .story-nav,
+.story-nav:focus-visible{ opacity: 1; }
+.story-nav:hover{ background: #fff; }
+.story-nav.prev{ left: 10px; }
+.story-nav.next{ right: 10px; }
+
+.story-caption{ padding: 16px 24px 26px; }
+.story-caption h3{ margin: 0 0 4px; font-size: 1.05rem; }
+.story-caption .modal-meta{ display: block; margin: 0 0 10px; color: var(--color-text-soft); font-size: .82rem; }
+.story-caption p{ margin: 0; color: var(--color-text-soft); font-size: .92rem; }
+
+@media (max-width: 600px){
+  /* always show nav arrows on touch devices where hover isn't available */
+  .story-nav{ opacity: 1; }
+}
+
+/* ===================== Media (YouTube) modal ===================== */
+.video-modal-overlay{
+  position: fixed;
+  inset: 0;
+  background: rgba(20,12,7,.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+.video-modal-overlay[hidden]{ display: none; }
+
+.video-modal-box{
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  max-width: 860px;
+  width: 100%;
+  padding: 0 0 22px;
+  position: relative;
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  animation: modalIn .25s ease;
+}
+.video-modal-box h3{
+  margin: 0;
+  padding: 18px 60px 14px 24px;
+  font-size: 1.1rem;
+}
+.video-modal-frame{
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%; /* 16:9 */
+  background: #000;
+}
+.video-modal-frame iframe{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+@media (max-width: 600px){
+  .video-modal-box h3{ padding: 16px 54px 12px 18px; font-size: 1rem; }
+}
+
+/* ===================== Responsive ===================== */
+@media (max-width: 768px){
+  .mobile-topbar{ display: flex; }
+  .sidebar{ display: none; }
+  .content{ margin-left: 0; padding-bottom: var(--bottom-nav-h); }
+  .bottom-nav{ display: flex; }
+
+  /* top-right corner of the mobile top bar, vertically centered in it
+     and clear of both the viewport edge and the "Sadimba" brand text */
+  .theme-toggle{
+    top: 6px;
+    bottom: auto;
+    left: auto;
+    right: 16px;
+    transform: none;
+  }
+  .theme-toggle:hover{ transform: scale(1.06); }
+
+  .hero{
+    height: calc(100vh - var(--mobile-topbar-h) - var(--bottom-nav-h));
+    height: calc(100dvh - var(--mobile-topbar-h) - var(--bottom-nav-h));
+    min-height: 420px;
+  }
+  .hero-overlay{ padding: 30px 66px 92px; }
+  .hero-scroll-arrow{ bottom: 20px; width: 40px; height: 40px; font-size: 1.1rem; }
+
+  .section{ padding: 50px 22px; }
+
+  .hongera-card{ min-width: 240px; max-width: 240px; }
+
+  .video-thumb{ width: 96px; height: 58px; }
+}
+
+@media (max-width: 480px){
+  .hero-overlay h1{ font-size: 1.6rem; }
+  .music-item, .video-item{ padding: 12px; }
+  .video-thumb{ width: 80px; height: 50px; }
+  .video-title{ font-size: .9rem; }
+}
+
+/* Desktop & tablet: hero photos are portrait shots, so cover-cropping on a
+   wide viewport chops off heads/feet. Show the full frame instead, with the
+   slide's own dark gradient filling the letterboxed sides. Mobile keeps the
+   original cover behavior above. */
+@media (min-width: 769px){
+  .carousel-slide img{
+    object-fit: contain;
+    background: linear-gradient(135deg, var(--color-accent), var(--color-sidebar));
+  }
+}

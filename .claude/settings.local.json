@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m http.server 8123)",
+      "Bash(timeout 20 bash -c 'until curl -sf http://localhost:8123/index.html >/dev/null; do sleep 1; done')",
+      "Bash(npx --yes playwright --version)",
+      "Bash(node -e \"require.resolve\\('playwright'\\)\")",
+      "Bash(npm ls *)",
+      "Bash(mkdir -p \"C:\\\\Users\\\\Malomba\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-Malomba-Downloads-sadimbasite-sadimba-site\\\\395ade36-7037-4396-aab1-2a3b6af22d14\\\\scratchpad\\\\pw\")",
+      "Bash(npm init *)",
+      "Bash(npm install *)",
+      "Bash(npx playwright *)",
+      "Bash(ls \"C:\\\\Users\\\\Malomba\\\\AppData\\\\Local\\\\ms-playwright\" 2>&1)",
+      "Read(//c/Users/Malomba/AppData/Local/ms-playwright/**)",
+      "Bash(node drive.js)",
+      "Bash(node drive3.js)"
+    ]
+  }
+}

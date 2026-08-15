@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sadimba</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Dark / light mode toggle -->
+  <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark mode" type="button">
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4.5" fill="currentColor"/>
+      <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <line x1="12" y1="1.5" x2="12" y2="4"/>
+        <line x1="12" y1="20" x2="12" y2="22.5"/>
+        <line x1="1.5" y1="12" x2="4" y2="12"/>
+        <line x1="20" y1="12" x2="22.5" y2="12"/>
+        <line x1="4.2" y1="4.2" x2="5.9" y2="5.9"/>
+        <line x1="18.1" y1="18.1" x2="19.8" y2="19.8"/>
+        <line x1="4.2" y1="19.8" x2="5.9" y2="18.1"/>
+        <line x1="18.1" y1="5.9" x2="19.8" y2="4.2"/>
+      </g>
+    </svg>
+  </button>
+
+  <!-- Mobile top bar -->
+  <header class="mobile-topbar">
+    <span class="brand">Sadimba</span>
+  </header>
+
+  <!-- Left navigation bar (desktop) -->
+  <nav class="sidebar" aria-label="Primary navigation">
+    <div class="sidebar-brand">
+      <span class="brand-mark">S</span>
+      <span class="brand-word">Sadimba</span>
+    </div>
+    <ul class="sidebar-links">
+      <li><a href="#sadimba" class="nav-link active" data-target="sadimba">Sadimba</a></li>
+      <li><a href="#hongera" class="nav-link" data-target="hongera">Hongera</a></li>
+      <li><a href="#media" class="nav-link" data-target="media">Media</a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <p>&copy; 2026 Sadimba</p>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main class="content">
+
+    <!-- Hero -->
+    <section id="hero" class="hero">
+      <div class="carousel hero-carousel" data-carousel>
+        <div class="carousel-track">
+          <div class="carousel-slide">
+            <img src="sadimages/sadim1.jpg" alt="Sadimba — Live on Stage" loading="eager">
+          </div>
+          <div class="carousel-slide">
+            <img src="sadimages/sadim2.jpg" alt="Sadimba — Rhythm &amp; Rhymes" loading="eager">
+          </div>
+          <div class="carousel-slide">
+            <img src="sadimages/sadim3.jpg" alt="Sadimba — Behind the Scenes" loading="eager">
+          </div>
+          <div class="carousel-slide">
+            <img src="sadimages/sadim4.jpg" alt="Sadimba — With the Fans" loading="eager">
+          </div>
+          <div class="carousel-slide">
+            <img src="sadimages/sadim6.jpg" alt="Sadimba — The Journey" loading="eager">
+          </div>
+        </div>
+        <button class="carousel-btn prev" data-prev aria-label="Previous photo">&#10094;</button>
+        <button class="carousel-btn next" data-next aria-label="Next photo">&#10095;</button>
+        <div class="carousel-dots" data-dots></div>
+      </div>
+
+      <div class="hero-dim" aria-hidden="true"></div>
+
+      <div class="hero-overlay">
+        <h1>Congratulations E.O.S</h1>
+      </div>
+
+      <a href="#sadimba" class="hero-scroll-arrow" aria-label="Scroll down to Sadimba section">
+        <span class="hero-scroll-arrow-icon">&#8595;</span>
+      </a>
+    </section>
+
+    <!-- Sadimba section -->
+    <section id="sadimba" class="section sadimba-section">
+      <div class="section-header">
+        <h2>Sadimba</h2>
+        <p class="section-sub">The story, the sound, the stage.</p>
+      </div>
+
+      <div class="sadimba-text">
+        <div class="letter">
+          <p>Dear Uncle Sadimba,</p>
+          <p>Congratulations on your military graduation! Your discipline, courage, dedication, and strength have brought you to this proud moment. We celebrate your achievement and wish you success in every step ahead. May you serve with honor, courage, and distinction. May God bless you, protect you, guide you, and grant you all the best.</p>
+          <p>With love and best wishes,<br>Your Family</p>
+        </div>
+      </div>
+
+      <div class="fireworks-layer" data-fireworks aria-hidden="true"></div>
+    </section>
+
+    <!-- Hongera section -->
+    <section id="hongera" class="section hongera-section">
+      <div class="section-header">
+        <h2>Hongera</h2>
+        <p class="section-sub">Celebrating wins, milestones &amp; recognitions.</p>
+      </div>
+
+      <div class="story-marquee-wrap">
+        <button class="carousel-btn prev" data-marquee-prev aria-label="Previous highlight">&#10094;</button>
+        <button class="carousel-btn next" data-marquee-next aria-label="Next highlight">&#10095;</button>
+        <div class="story-marquee">
+        <div class="story-track" data-story-track>
+
+          <div class="story-item" tabindex="0" data-media-type="image"
+            data-image="sadimages/sadim1.jpg"
+            data-letter="E" data-title="Endurance"
+            data-meta="Eric Sadimba &middot; Class of 2026"
+            data-desc="Every step of this journey took endurance &mdash; and it carried you all the way here.">
+            <div class="story-ring"><div class="story-avatar story-letter">E</div></div>
+            <span class="story-label">Endurance</span>
+          </div>
+
+          <div class="story-item" tabindex="0" data-media-type="image"
+            data-image="sadimages/sadim2.jpg"
+            data-meta="Eric Sadimba &middot; Class of 2026"
+            data-desc="Every late night and challenge made this day possible.">
+            <div class="story-ring"><div class="story-avatar story-letter">R</div></div>
+            <span class="story-label">Resilience</span>
+          </div>
+
+          <div class="story-item" tabindex="0" data-media-type="image"
+            data-image="sadimages/sadim3.jpg"
+            data-letter="I" data-title="Integrity"
+            data-meta="Eric Sadimba &middot; Class of 2026"
+            data-desc="You did it the right way, with integrity, every single time.">
+            <div class="story-ring"><div class="story-avatar story-letter">I</div></div>
+            <span class="story-label">Integrity</span>
+          </div>
+
+          <div class="story-item" tabindex="0" data-media-type="image"
+            data-image="sadimages/sadim4.jpg"
+            data-letter="C" data-title="Courage"
+            data-meta="Eric Sadimba &middot; Class of 2026"
+            data-desc="It took courage to keep going when it got hard &mdash; and you never stopped.">
+            <div class="story-ring"><div class="story-avatar story-letter">C</div></div>
+            <span class="story-label">Courage</span>
+          </div>
+
+          <div class="story-item" tabindex="0" data-media-type="image"
+            data-image="sadimages/sadim5.jpg"
+            data-letter="S" data-title="Strength"
+            data-meta="Eric Sadimba &middot; Class of 2026"
+            data-desc="The strength you showed getting here will carry you even further.">
+            <div class="story-ring"><div class="story-avatar story-letter">S</div></div>
+            <span class="story-label">Strength</span>
+          </div>
+
+          <div class="story-item" tabindex="0" data-media-type="image"
+            data-image="sadimages/sadim1.jpg"
+            data-meta="Eric Sadimba &middot; Class of 2026"
+            data-desc="It took audacity to dream this big &mdash; and even more to make it real.">
+            <div class="story-ring"><div class="story-avatar story-letter">A</div></div>
+            <span class="story-label">Audacity</span>
+          </div>
+
+          <div class="story-item" tabindex="0" data-media-type="image"
+            data-image="sadimages/sadim1.jpg"
+            data-letter="D" data-title="Determination"
+            data-meta="Eric Sadimba &middot; Class of 2026"
+            data-desc="You showed up, again and again, until it was done.">
+            <div class="story-ring"><div class="story-avatar story-letter">D</div></div>
+            <span class="story-label">Determination</span>
+          </div>
+
+          <div class="story-item" tabindex="0" data-media-type="image"
+            data-image="sadimages/sadim2.jpg"
+            data-letter="I" data-title="Indomitable"
+            data-meta="Eric Sadimba &middot; Class of 2026"
+            data-desc="Nothing could shake your resolve &mdash; truly indomitable.">
+            <div class="story-ring"><div class="story-avatar story-letter">I</div></div>
+            <span class="story-label">Indomitable</span>
+          </div>
+
+          <div class="story-item" tabindex="0" data-media-type="image"
+            data-image="sadimages/sadim3.jpg"
+            data-letter="M" data-title="Mettle"
+            data-meta="Eric Sadimba &middot; Class of 2026"
+            data-desc="This moment is proof of the mettle it took to get here.">
+            <div class="story-ring"><div class="story-avatar story-letter">M</div></div>
+            <span class="story-label">Mettle</span>
+          </div>
+
+          <div class="story-item" tabindex="0" data-media-type="image"
+            data-image="sadimages/sadim4.jpg"
+            data-letter="B" data-title="Bravery"
+            data-meta="Eric Sadimba &middot; Class of 2026"
+            data-desc="Bravery isn't the absence of fear &mdash; it's showing up anyway, like you did.">
+            <div class="story-ring"><div class="story-avatar story-letter">B</div></div>
+            <span class="story-label">Bravery</span>
+          </div>
+
+          <div class="story-item" tabindex="0" data-media-type="image"
+            data-image="sadimages/sadim5.jpg"
+            data-letter="A" data-title="Ascendancy"
+            data-meta="Eric Sadimba &middot; Class of 2026"
+            data-desc="Here's to everything you're rising toward next.">
+            <div class="story-ring"><div class="story-avatar story-letter">A</div></div>
+            <span class="story-label">Ascendancy</span>
+          </div>
+
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Media section -->
+    <section id="media" class="section media-section">
+      <div class="section-header">
+        <h2>Media</h2>
+        <p class="section-sub">Listen and watch.</p>
+      </div>
+
+      <div class="media-subnav" role="tablist" aria-label="Media type">
+        <button class="media-tab active" data-media-tab="music" role="tab" aria-selected="true">
+          <svg viewBox="0 0 24 24" class="tab-icon"><path fill="currentColor" d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="18" cy="16" r="3" fill="currentColor"/></svg>
+          Music
+        </button>
+        <button class="media-tab" data-media-tab="video" role="tab" aria-selected="false">
+          <svg viewBox="0 0 24 24" class="tab-icon"><rect x="2" y="5" width="14" height="14" rx="2" fill="currentColor"/><path fill="currentColor" d="M16 9l6-3v12l-6-3z"></path></svg>
+          Videos
+        </button>
+      </div>
+
+      <div class="media-panel" data-media-panel="music">
+        <ul class="music-list">
+          <li class="music-item media-modal-trigger" tabindex="0"
+            data-youtube="VE1iU3FTZ8" data-title="Khaligraph Jones Mix ">
+            <div class="play-icon">&#9658;</div>
+            <div class="music-info">
+              <span class="music-title">Khaligraph Jones Mix</span>
+              <span class="music-artist">Dj Malman</span>
+            </div>
+            <span class="music-duration">Play</span>
+          </li>
+          <li class="music-item media-modal-trigger" tabindex="0"
+            data-youtube="LjpGilXJOuY" data-title="Congratulations Sadimba">
+            <div class="play-icon">&#9658;</div>
+            <div class="music-info">
+              <span class="music-title">Congratulations Sadimba</span>
+              <span class="music-artist">Salute</span>
+            </div>
+            <span class="music-duration">Play</span>
+          </li>
+          <li class="music-item media-modal-trigger" tabindex="0"
+            data-youtube="wP7YOnSacf0" data-title="Dedication from Hope Kate">
+            <div class="play-icon">&#9658;</div>
+            <div class="music-info">
+              <span class="music-title">Dedication from Hope Kate</span>
+              <span class="music-artist">Hope Kate</span>
+            </div>
+            <span class="music-duration">Play</span>
+          </li>
+         
+          <li class="music-item media-modal-trigger" tabindex="0"
+            data-youtube="lp40kqtZ9oI" data-title="Praise God">
+            <div class="play-icon">&#9658;</div>
+            <div class="music-info">
+              <span class="music-title">Praise God</span>
+              <span class="music-artist">God is Good</span>
+            </div>
+            <span class="music-duration">Play</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="media-panel" data-media-panel="video" hidden>
+        <ul class="video-list">
+          <li class="video-item media-modal-trigger" tabindex="0"
+            data-youtube="jNQXAC9IVRw" data-title="Sadimba — Live at Uhuru Grounds">
+            <div class="video-thumb thumb-1"><span class="play-badge">&#9658;</span></div>
+            <div class="video-info">
+              <span class="video-title">Sadimba &mdash; Live at Uhuru Grounds</span>
+              <span class="video-meta">Concert Film &middot; 42:10</span>
+            </div>
+          </li>
+         
+        </ul>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>&copy; 2026 Sadimba. All rights reserved.</p>
+    </footer>
+  </main>
+
+  <!-- Bottom navigation (mobile) -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <a href="#sadimba" class="nav-link active" data-target="sadimba">
+      <svg viewBox="0 0 24 24" class="bottom-icon"><path fill="currentColor" d="M12 3l9 8h-3v9h-5v-6H11v6H6v-9H3z"/></svg>
+      <span>Sadimba</span>
+    </a>
+    <a href="#hongera" class="nav-link" data-target="hongera">
+      <span class="bottom-icon bottom-icon-emoji" role="img" aria-label="Golden Star">&#x1F31F;</span>
+      <span>Hongera</span>
+    </a>
+    <a href="#media" class="nav-link" data-target="media">
+      <svg viewBox="0 0 24 24" class="bottom-icon"><path fill="currentColor" d="M4 5h16v12H4z" opacity=".2"/><path fill="currentColor" d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="18" cy="16" r="3" fill="currentColor"/></svg>
+      <span>Media</span>
+    </a>
+  </nav>
+
+  <!-- Hongera modal (9:16 story viewer) -->
+  <div class="modal-overlay" data-modal-overlay hidden>
+    <div class="modal-box story-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="story-modal-header">
+        <span class="story-progress" data-story-progress></span>
+        <button class="modal-close story-close" data-modal-close aria-label="Close">&times;</button>
+      </div>
+      <div class="story-frame">
+        <div data-modal-media class="story-media-wrap"></div>
+        <button class="story-nav prev" data-story-prev aria-label="Previous story">&#10094;</button>
+        <button class="story-nav next" data-story-next aria-label="Next story">&#10095;</button>
+      </div>
+      <div class="story-caption">
+        <h3 id="modalTitle" data-modal-title></h3>
+        <span class="modal-meta" data-modal-meta></span>
+        <p data-modal-desc></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Media (YouTube) modal -->
+  <div class="video-modal-overlay" data-video-modal-overlay hidden>
+    <div class="video-modal-box" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+      <button class="modal-close" data-video-modal-close aria-label="Close">&times;</button>
+      <h3 id="videoModalTitle" data-video-modal-title></h3>
+      <div class="video-modal-frame">
+        <iframe data-video-modal-iframe
+          src=""
+          title="YouTube video player"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
